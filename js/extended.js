@@ -192,15 +192,15 @@
   document.querySelectorAll(".w3-section").forEach(section => {
     const title = section.querySelector("h2").textContent;
     const explanation = section.querySelector(":scope > p")?.textContent || "Follow the practical tasks in order and record your evidence.";
-    const plot = section.querySelector("figcaption")?.textContent;
-    const control = section.querySelector(".ex-field label")?.textContent;
-    const steps = [
-      title + ". " + explanation,
-      control ? "Try the " + control.trim() + " control. Compare the result with your prediction."
-        : plot ? "Inspect “" + plot + "”. Explain which observations or values support your interpretation."
-        : "Work through the example and check each assumption before interpreting it.",
-      "Read the result below the activity. Explain one finding and one limitation using evidence from your run.",
-    ];
+    const companion = section.querySelector(".ex-understand");
+    // Use the lesson's actual explanation in chat, in short readable steps.
+    const steps = companion
+      ? [explanation, ...Array.from(companion.querySelectorAll("p"), p => p.textContent)]
+      : [
+          "This practical connects the week's ideas into one investigation. The notebook keeps your code, outputs and explanations together.",
+          "A result becomes evidence when you can explain why it changed. Record your settings so you can distinguish a method's effect from changes in data or preparation.",
+          "The seven practice tasks build towards a justified conclusion. They are guided learning; assessed requirements and deadlines are issued separately on Google Classroom.",
+        ];
     const controls = document.createElement("div");
     controls.className = "ex-tour-controls";
     const start = document.createElement("button");
