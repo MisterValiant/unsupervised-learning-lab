@@ -758,3 +758,12 @@ html:has(.extended) {
 .ex-notebook-lab :is(button,a.button-link):active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #123344}
 .ex-notebook-lab :is(button,a.button-link):focus-visible{outline:3px solid #e1d744;outline-offset:4px}
 .ex-notebook-lab button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+
+/* Native MathML gives fractions, limits and matrices their mathematical layout. */
+.ex-math-block { padding: 18px 20px; background: #0d2437; }
+.ex-math-label { display: block; color: #a7e8ed; font: 700 .875rem/1.5 system-ui, sans-serif; margin-bottom: 12px; }
+.ex-math-scroll { overflow-x: auto; max-width: 100%; padding: 8px 3px; scrollbar-width: thin; }
+.ex-math-scroll:focus-visible { outline: 2px solid #e1d744; outline-offset: 2px; border-radius: 4px; }
+.ex-math-scroll math { font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', math; font-size: 1.25rem; color: #e3f4fc; margin: 6px auto; min-width: max-content; }
+.extended .ex-math-legend { color: #b2cddd; font: 400 .9375rem/1.7 system-ui, sans-serif; margin: 14px 0 0; }
+@media (max-width: 650px) { .ex-math-block { padding: 16px 12px; } .ex-math-scroll math { font-size: 1.125rem; } }

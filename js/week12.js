@@ -177,17 +177,17 @@
     [
       "Eigenvalues are 8, 5 and 3. What percentage of variance do the first two PCs retain?",
       81.25,
-      "(8 + 5) / (8 + 5 + 3) × 100 = 81.25%. To retain 90%, all three are needed.",
+      "Divide the retained eigenvalue sum by the total, then convert to a percentage. To retain 90%, all three components are needed.",
     ],
     [
       "Of 10 baskets, 6 contain tea, 5 contain biscuits, and 4 contain both. What is confidence of tea → biscuits, in percent?",
       66.6667,
-      "Confidence = 4/6 × 100 ≈ 66.67%. Support = 4/10 = .4. Lift = (4/6)/(.5) ≈ 1.333.",
+      "Confidence uses the six tea baskets as its denominator. Support uses all ten baskets, and lift compares confidence with the overall biscuit frequency.",
     ],
     [
       "A top-four list retrieves 3 relevant items from 6 relevant items. What is Recall@4 as a percentage?",
       50,
-      "Recall@4 = 3/6 × 100 = 50%. Precision@4 = 3/4 = 75%.",
+      "Recall uses all six relevant items as its denominator; precision uses the four returned items.",
     ],
     [
       "Errors are .03, .12, .24 and .39. With flag rule error > .20, how many observations are flagged?",
@@ -198,7 +198,7 @@
   $("revisionPractice").innerHTML = questions
     .map(
       ([q, answer, why], i) =>
-        `<article class="ex-details"><h3>Practice ${i + 1}</h3><p>${q}</p><div class="ex-check-answer"><label for="practice${i}">Your numerical answer<input id="practice${i}" inputmode="decimal" type="text"></label><button type="button" data-check="${i}">Check answer</button></div><p id="feedback${i}" role="status" aria-live="polite"></p><details><summary>Reveal worked reasoning</summary><p>${why}</p></details></article>`,
+        `<article class="ex-details"><h3>Practice ${i + 1}</h3><p>${q}</p><div class="ex-check-answer"><label for="practice${i}">Your numerical answer<input id="practice${i}" inputmode="decimal" type="text"></label><button type="button" data-check="${i}">Check answer</button></div><p id="feedback${i}" role="status" aria-live="polite"></p><details><summary>Reveal worked reasoning</summary><p>${why}</p>${$("mathRevision" + i).innerHTML}</details></article>`,
     )
     .join("");
   $("revisionPractice")

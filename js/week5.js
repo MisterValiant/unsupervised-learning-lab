@@ -81,15 +81,16 @@
   }
   let step = 0;
   const steps = [
-    "Take the centred observations (−1,−1), (0,0), (1,1). Each column mean is 0.",
-    "Their sample covariance matrix is [[1,1],[1,1]], using division by n−1 = 2.",
-    "The first direction is (1,1)/√2 with eigenvalue 2. The orthogonal direction (1,−1)/√2 has eigenvalue 0.",
-    "Scores on PC1 are −√2, 0, √2. One component retains all variance in this collinear example.",
-    "SVD gives first singular value 2. Therefore σ₁²/(n−1) = 4/2 = 2, matching the first covariance eigenvalue.",
+    "These observations form the centred data matrix below. Each column mean is zero.",
+    "Multiply the transposed centred matrix by the centred matrix, then divide by two to obtain the sample covariance.",
+    "The two perpendicular unit directions have eigenvalues two and zero. Only the first direction contains variation.",
+    "Project each observation onto the first direction to get its score. One component retains all variance in this collinear example.",
+    "SVD gives first singular value two. Squaring it and dividing by n − 1 gives the same first covariance eigenvalue.",
   ];
   function covariance() {
     $("covarianceResult").textContent =
       `Step ${step + 1} / ${steps.length}. ${steps[step]}`;
+    $("covarianceResult").append($("mathCovariance" + step).content.cloneNode(true));
     $("covarianceStep").disabled = step === steps.length - 1;
   }
   function variance() {
