@@ -8,7 +8,11 @@
   const menus = LabShared.initSelectMenus(
     [...document.querySelectorAll("select")].map((n) => n.id),
   );
+  let explanationActive = false;
   const guide = LabVesper.createGuide({
+    isActivityLocked: () => explanationActive,
+    onClose: () => document.dispatchEvent(new Event("vesper-explanation-end")),
+    onDisable: () => document.dispatchEvent(new Event("vesper-explanation-end")),
     welcome:
       "Welcome to Week " +
       week +
@@ -126,6 +130,7 @@
     guide,
     menus,
     week,
+    setExplanationActive(active) { explanationActive = active; },
     on(ids, fn, event = "input") {
       ids.forEach((id) => $(id).addEventListener(event, fn));
     },
@@ -140,77 +145,81 @@
     },
   };
 })();
-/* Optional, section-specific Vesper walkthroughs with a visible exit. */
+/* Walkthrough navigation stays with Vesper while the lesson scrolls. */
 (() => {
   const { guide } = Lesson;
-  document.querySelectorAll(".w3-section").forEach((section) => {
-    const title = section.querySelector("h2").textContent,
-      explanation =
-        section.querySelector(":scope > p")?.textContent ||
-        "Follow the practical tasks in order and record your evidence.";
-    const controls = document.createElement("div");
-    controls.className = "ex-tour-controls";
-    const start = document.createElement("button"),
-      previous = document.createElement("button"),
-      next = document.createElement("button"),
-      skip = document.createElement("button");
-    start.textContent = "Let Vesper explain";
-    previous.textContent = "Previous explanation";
-    next.textContent = "Next explanation";
-    skip.textContent = "Skip explanation";
-    [start, previous, next, skip].forEach((b) => (b.type = "button"));
-    [previous, next, skip].forEach((b) => (b.hidden = true));
-    const plot = section.querySelector("figcaption")?.textContent,
-      control = section.querySelector(".ex-field label")?.textContent;
+  const bubble = document.getElementById("botBubble");
+  if (!guide || !bubble) return;
+  const actions = document.createElement("div");
+  actions.className = "ex-chat-actions bot-buttons";
+  actions.hidden = true;
+  const previous = document.createElement("button"),
+    next = document.createElement("button"),
+    skip = document.createElement("button");
+  previous.textContent = "Previous";
+  next.textContent = "Next";
+  next.className = "primary";
+  skip.textContent = "Skip";
+  [previous, next, skip].forEach(button => button.type = "button");
+  actions.append(previous, next, skip);
+  bubble.append(actions);
+  let active = null, step = 0;
+  function end(announce = false) {
+    const hadFocus = actions.contains(document.activeElement);
+    const start = active?.start;
+    active = null;
+    actions.hidden = true;
+    Lesson.setExplanationActive(false);
+    if (announce) guide.say("Continue investigating at your own pace. Use the results to explain what you found.");
+    // Do not jump back to an offscreen section when finishing the chat.
+    if (hadFocus) document.getElementById("botHandle").focus({preventScroll: true});
+    if (start) start.setAttribute("aria-expanded", "false");
+    guide.positionBubble();
+  }
+  function show() {
+    previous.disabled = step === 0;
+    next.textContent = step === active.steps.length - 1 ? "Finish" : "Next";
+    guide.say("Explanation " + (step + 1) + " of " + active.steps.length + ". " + active.steps[step], true);
+  }
+  previous.onclick = () => { step = Math.max(0, step - 1); show(); };
+  next.onclick = () => {
+    if (step === active.steps.length - 1) return end(true);
+    step += 1;
+    show();
+  };
+  skip.onclick = () => end(true);
+  document.addEventListener("vesper-explanation-end", () => end());
+  document.querySelectorAll(".w3-section").forEach(section => {
+    const title = section.querySelector("h2").textContent;
+    const explanation = section.querySelector(":scope > p")?.textContent || "Follow the practical tasks in order and record your evidence.";
+    const plot = section.querySelector("figcaption")?.textContent;
+    const control = section.querySelector(".ex-field label")?.textContent;
     const steps = [
       title + ". " + explanation,
-      control
-        ? "Try the " +
-          control.trim() +
-          " control. Compare the result with your prediction."
-        : plot
-          ? "Inspect “" +
-            plot +
-            "”. Explain which observations or values support your interpretation."
-          : "Work through the example and check each assumption before interpreting it.",
+      control ? "Try the " + control.trim() + " control. Compare the result with your prediction."
+        : plot ? "Inspect “" + plot + "”. Explain which observations or values support your interpretation."
+        : "Work through the example and check each assumption before interpreting it.",
       "Read the result below the activity. Explain one finding and one limitation using evidence from your run.",
     ];
-    let step = 0;
-    function show() {
-      previous.disabled = step === 0;
-      next.disabled = step === steps.length - 1;
-      guide.say(
-        "Explanation " +
-          (step + 1) +
-          " of " +
-          steps.length +
-          ". " +
-          steps[step],
-      );
-    }
+    const controls = document.createElement("div");
+    controls.className = "ex-tour-controls";
+    const start = document.createElement("button");
+    start.type = "button";
+    start.textContent = "Let Vesper explain";
+    start.setAttribute("aria-controls", "botBubble");
+    start.setAttribute("aria-expanded", "false");
     start.onclick = () => {
+      end();
+      guide.setEnabled(true);
+      active = {start, steps};
       step = 0;
-      [previous, next, skip].forEach((b) => (b.hidden = false));
-      start.hidden = true;
+      Lesson.setExplanationActive(true);
+      actions.hidden = false;
+      start.setAttribute("aria-expanded", "true");
       show();
+      next.focus({preventScroll: true});
     };
-    previous.onclick = () => {
-      step = Math.max(0, step - 1);
-      show();
-    };
-    next.onclick = () => {
-      step = Math.min(steps.length - 1, step + 1);
-      show();
-    };
-    skip.onclick = () => {
-      [previous, next, skip].forEach((b) => (b.hidden = true));
-      start.hidden = false;
-      guide.say(
-        "Continue investigating at your own pace. Use the results to explain what you found.",
-      );
-      start.focus();
-    };
-    controls.append(start, previous, next, skip);
+    controls.append(start);
     section.querySelector(".w3-section-titlebar").after(controls);
   });
 })();

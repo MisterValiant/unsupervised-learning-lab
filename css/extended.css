@@ -695,3 +695,8 @@ html:has(.extended) {
   .ex-hero-scene *, .extended .w3-hero-art .vesper-image { animation: none!important; }
 }
 .ex-hero-art.hero-motion-paused * { animation-play-state: paused!important; }
+
+/* Keep walkthrough navigation inside the floating chat, including narrow screens. */
+.ex-chat-actions { flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.ex-chat-actions[hidden] { display: none; }
+.ex-chat-actions button { min-height: 40px; flex: 1 1 auto; }
