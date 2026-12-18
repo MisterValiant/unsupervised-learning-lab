@@ -767,3 +767,7 @@ html:has(.extended) {
 .ex-math-scroll math { font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', math; font-size: 1.25rem; color: #e3f4fc; margin: 6px auto; min-width: max-content; }
 .extended .ex-math-legend { color: #b2cddd; font: 400 .9375rem/1.7 system-ui, sans-serif; margin: 14px 0 0; }
 @media (max-width: 650px) { .ex-math-block { padding: 16px 12px; } .ex-math-scroll math { font-size: 1.125rem; } }
+
+/* Restore the shared greeting and override Week 3's offscreen pause selector. */
+.extended .ex-hero-art:not(.hero-motion-paused) .vesper-image { animation-play-state: running!important; }
+.extended .ex-hero-art .vesper-image.vesper-greet { animation: vesper-greet .65s ease-in-out; }
