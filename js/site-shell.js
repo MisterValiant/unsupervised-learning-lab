@@ -1,7 +1,7 @@
 (() => {
  const frame=document.getElementById('learningPage');
  const root=new URL('./',location.href);
- const pages=new Set(['index.html','week1.html','week2.html','week2-original.html','week3.html','week4.html']);
+ const pages=new Set(['index.html','week1.html','week2.html','week2-original.html','week3.html','week4.html','week5.html','week6.html','week7.html','week8.html','week9.html','week10.html','week11.html','week12.html']);
  function valid(value){try{const url=new URL(value,root);return url.origin===root.origin&&url.pathname.startsWith(root.pathname)&&pages.has(url.pathname.slice(root.pathname.length))?url:null}catch{return null}}
  let first;try{first=valid(decodeURIComponent(location.hash.slice(1)))}catch{}
  first ||= new URL('index.html',root);

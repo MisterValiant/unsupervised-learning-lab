@@ -1,0 +1,146 @@
+{
+  "5": {
+    "title": "Principal Component Lab",
+    "tasks": [
+      "Inspect the flower dataset and distinguish features from species labels.",
+      "Compare feature scales and justify standardisation.",
+      "Fit PCA and inspect components and explained-variance ratios.",
+      "Plot cumulative variance and select the minimum component count for 90%.",
+      "Inspect a two-dimensional projection and reconstruct observations.",
+      "Compare K-means on standardised features and reduced representations.",
+      "Repeat with a changed scaling decision and justify your conclusion."
+    ],
+    "recap": [
+      "How does extraction differ from selection?",
+      "What do eigenvectors and eigenvalues represent?",
+      "How does centred-data SVD produce PCA scores?",
+      "What is lost when you retain fewer components?"
+    ]
+  },
+  "6": {
+    "title": "Neighbourhood & Manifold Lab",
+    "tasks": [
+      "Prepare the same numeric dataset and record preprocessing.",
+      "Establish PCA as a linear baseline.",
+      "Fit t-SNE at two perplexities.",
+      "Fit UMAP with different neighbour and minimum-distance settings.",
+      "Compare neighbourhood preservation and trustworthiness.",
+      "Repeat a nonlinear fit with another seed and interpret the change.",
+      "Choose a representation for a stated purpose and justify its limitations."
+    ],
+    "recap": [
+      "What is a manifold?",
+      "Which relationships does t-SNE emphasise?",
+      "How do UMAP settings affect an embedding?",
+      "Why do apparent islands require further evidence?"
+    ]
+  },
+  "7": {
+    "title": "Anomaly Investigation Lab",
+    "tasks": [
+      "Inspect a dataset and distinguish unusual observations from confirmed errors.",
+      "Fit Isolation Forest and examine anomaly-score direction.",
+      "Fit LOF and compare neighbourhood sizes.",
+      "Investigate flag thresholds and evaluation with reference labels.",
+      "Analyse a seasonal signal using a chronological split.",
+      "Revisit PCA and compare downstream analysis in a common reference space.",
+      "Write an evidence-based recommendation and discuss false alarms."
+    ],
+    "recap": [
+      "How do isolation and local-density methods differ?",
+      "What changes when the threshold changes?",
+      "When can an ordinary value be a contextual anomaly?",
+      "How can you evaluate when labels are unavailable?"
+    ]
+  },
+  "8": {
+    "title": "Reconstruction Lab",
+    "tasks": [
+      "Prepare train, calibration and test partitions before fitting transformations.",
+      "Train a small dense autoencoder and inspect encoder, bottleneck and decoder.",
+      "Plot training and validation losses.",
+      "Compare bottleneck sizes and held-out reconstruction.",
+      "Train a denoising model with clean reconstruction targets.",
+      "Calibrate an anomaly threshold and evaluate held-out errors.",
+      "Investigate a changed normal distribution and discuss limitations."
+    ],
+    "recap": [
+      "What does each part of the architecture do?",
+      "How does MSE drive learning?",
+      "How does denoising change the input\u2013target relationship?",
+      "Why can reconstruction error miss anomalies?"
+    ]
+  },
+  "9": {
+    "title": "Learn from the Data Lab",
+    "tasks": [
+      "Identify inputs, targets and objectives for three learning setups.",
+      "Create reproducible masked inputs and clean targets.",
+      "Train a small masked-reconstruction network.",
+      "Extract its encoder representation.",
+      "Compare embeddings with raw features and an autoencoder baseline.",
+      "Illustrate a contrastive objective and discuss valid positive pairs.",
+      "Evaluate an unsupervised downstream task and discuss limitations."
+    ],
+    "recap": [
+      "How are masked targets obtained?",
+      "What makes two views a valid positive pair?",
+      "How could augmentations destroy useful information?",
+      "How can learned representations support clustering?"
+    ]
+  },
+  "10": {
+    "title": "Basket & Rule Lab",
+    "tasks": [
+      "Inspect and binary-encode transactions.",
+      "Calculate support, confidence and lift directly from counts.",
+      "Mine frequent itemsets with Apriori.",
+      "Mine the same itemsets with FP-Growth.",
+      "Generate rules and verify a selected rule manually.",
+      "Compare thresholds, rule counts and algorithm runtime.",
+      "Recommend a testable action and discuss weak or misleading evidence."
+    ],
+    "recap": [
+      "What changes when a rule is reversed?",
+      "How can confidence be high while lift is close to 1?",
+      "How does Apriori prune candidates?",
+      "How does FP-Growth use shared prefixes?"
+    ]
+  },
+  "11": {
+    "title": "Recommendation Lab",
+    "tasks": [
+      "Prepare user\u2013item interactions and hold out evaluation interactions.",
+      "Establish a popularity baseline.",
+      "Implement content-based recommendations.",
+      "Implement user- or item-based collaborative filtering.",
+      "Fit a regularised matrix-factorisation model.",
+      "Calculate Precision@K, Recall@K and MAP with a stated AP convention.",
+      "Compare cold start, coverage, popularity bias and a hybrid fallback."
+    ],
+    "recap": [
+      "How do content and collaborative filtering differ?",
+      "Why is a missing interaction different from a dislike?",
+      "How are latent factors fitted?",
+      "How do precision, recall and AP reward a ranked list?"
+    ]
+  },
+  "12": {
+    "title": "Evidence & Reflection Lab",
+    "tasks": [
+      "Audit dataset provenance, preprocessing and experimental splits.",
+      "Reproduce one reported table from your code.",
+      "Compare alternatives under a consistent evaluation protocol.",
+      "Audit possible bias, privacy harm and practical safeguards.",
+      "Practise calculations and method comparisons.",
+      "Rehearse the presentation and answer methodological questions.",
+      "Write your final reflection on evidence, limitations and future work."
+    ],
+    "recap": [
+      "Can you justify your method and evaluation?",
+      "Which claim is supported by which result?",
+      "Could another preprocessing decision change the conclusion?",
+      "Who might be harmed and what practical safeguards address that risk?"
+    ]
+  }
+}
