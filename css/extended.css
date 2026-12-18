@@ -600,3 +600,98 @@ html:has(.extended) {
   right: auto;
   box-sizing: border-box;
 }
+
+/* Each lesson owns a distinct SVG scene and mascot silhouette. */
+.extended .ex-hero-art {
+  min-height: 455px;
+  background: radial-gradient(ellipse at 52% 56%, #15364c66, transparent 72%);
+  overflow: visible;
+}
+.extended .w3-hero-art .vesper-image {
+  scale: 1;
+  width: 405px;
+  height: 405px;
+  right: 0;
+  bottom: 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 24px #0007);
+}
+.extended .ex-hero-scene {
+  position: absolute;
+  inset: 0 -8% 0 -5%;
+  display: block;
+  transform: none;
+  opacity: .78;
+  pointer-events: none;
+  z-index: -1;
+}
+.ex-hero-scene svg { width: 100%; height: 100%; overflow: visible; }
+.ex-hero-scene path, .ex-hero-scene line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hero-plane { fill: #53d8e413!important; stroke: #7de1e83d; }
+.hero-axis { stroke: #7de1e886; stroke-width: 1.4; }
+.hero-project { stroke: #bcaff09c; stroke-width: 1.2; stroke-dasharray: 4 7; animation: projection-flow 5s linear infinite; }
+.hero-cyan { fill: #71e1e8; }
+.hero-pink { fill: #ed85c9; }
+.hero-projected { animation: projected-light 4s ease-in-out infinite; animation-delay: var(--delay); }
+.hero-mesh { stroke: #8bcac680; stroke-width: 1.7; animation: mesh-breathe 7s ease-in-out infinite; animation-delay: var(--delay); }
+.hero-mesh-cross { stroke: #bbacf04a; stroke-width: 1; }
+.hero-route { stroke: #7fdfd1; stroke-width: 3; stroke-dasharray: 7 190; animation: contour-travel 9s linear infinite; }
+.hero-grid { stroke: #55819b2e; stroke-width: 1; }
+.hero-signal { stroke: #69dcd6; stroke-width: 2; }
+.hero-alert { fill: #f2b777; animation: anomaly-beacon 3s ease-in-out infinite; }
+.hero-scan { stroke: #99efe2; stroke-width: 3; opacity: .4; animation: signal-scan 7s linear infinite; }
+.hero-neural-link { stroke: #9ba5ee65; stroke-width: 1; stroke-dasharray: 4 15; animation: network-flow 5s linear infinite; }
+.hero-neuron { fill: #82dce9; stroke: #d3f8ff; stroke-width: 1; animation: neuron-light 3s ease-in-out infinite; animation-delay: var(--delay); }
+.hero-bottleneck { fill: #b1a1ef17!important; stroke: #b1a1ef45; }
+.hero-frame { stroke: #a8b6ed; stroke-width: 2; }
+.hero-tile { fill: #62dfe919; stroke: #62dfe966; stroke-width: 1.2; }
+.hero-tile-masked { fill: #e78bca88; stroke: #f1b4df; animation: mask-reveal 6s steps(1,end) infinite; animation-delay: var(--delay); }
+.hero-tree-link { stroke: #dfc58c; stroke-width: 1.5; stroke-dasharray: 5 9; animation: tree-flow 8s linear infinite; animation-delay: var(--delay); }
+.hero-tree-node { fill: #183545; stroke: #9acfc4; stroke-width: 1.5; }
+.hero-tree-mark { stroke: #d9c69a; stroke-width: 2; }
+.hero-match-link { stroke: #b4a6eb5c; stroke-width: 1; stroke-dasharray: 3 17; animation: match-flow 6s linear infinite; }
+.hero-user { fill: #74d9db24; stroke: #74d9db; stroke-width: 1.5; }
+.hero-rank-card { animation: recommendation-rise 6s ease-in-out infinite; animation-delay: var(--delay); }
+.hero-rank-card rect { fill: #16283d; stroke: #b4a6eb; stroke-width: 1.5; }
+.hero-rank-card path { stroke: #b4a6eb; stroke-width: 2; }
+.hero-rank-card circle { fill: #7ce4d4; }
+.hero-compass-rose { fill: #aa98ed0e!important; stroke: #aa98ed66; stroke-width: 1.5; }
+.hero-compass-needle { transform-origin: 250px 200px; animation: compass-settle 9s ease-in-out infinite; }
+.hero-needle { fill: #b8a5ef44!important; stroke: #d0bff8; stroke-width: 1.5; }
+.hero-evidence rect { fill: #16293d; stroke: #bfa9e2; }
+.hero-evidence path { stroke: #bfa9e2; stroke-width: 1.5; }
+.hero-evidence { animation: evidence-light 6s ease-in-out infinite; animation-delay: var(--delay); }
+.hero-evidence-link { stroke: #bfa9e25c; stroke-dasharray: 3 9; }
+.week6 .w3-hero-art .vesper-image { width: 430px; height: 370px; bottom: 22px; right: -8px; animation: vesper-glide 7s ease-in-out infinite; }
+.week7 .w3-hero-art .vesper-image { width: 385px; height: 385px; bottom: 0; }
+.week8 .w3-hero-art .vesper-image { width: 385px; height: 385px; bottom: 4px; }
+.week10 .w3-hero-art .vesper-image { width: 395px; height: 395px; }
+.week11 .w3-hero-art .vesper-image { width: 385px; height: 410px; }
+@keyframes projection-flow { to { stroke-dashoffset: -55; } }
+@keyframes projected-light { 50% { opacity: .25; } }
+@keyframes mesh-breathe { 50% { transform: translateY(9px); opacity: .35; } }
+@keyframes contour-travel { to { stroke-dashoffset: -394; } }
+@keyframes anomaly-beacon { 50% { r: 14; opacity: .35; } }
+@keyframes signal-scan { to { transform: translateX(440px); } }
+@keyframes network-flow { to { stroke-dashoffset: -76; } }
+@keyframes neuron-light { 50% { fill: #c7acf0; opacity: .4; } }
+@keyframes mask-reveal { 35%,75% { fill: #62dfe91a; opacity: .25; } }
+@keyframes tree-flow { to { stroke-dashoffset: -70; } }
+@keyframes match-flow { to { stroke-dashoffset: -100; } }
+@keyframes recommendation-rise { 50% { transform: translateY(-8px); } }
+@keyframes compass-settle { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+@keyframes evidence-light { 50% { opacity: .4; } }
+@keyframes vesper-glide { 50% { transform: translate(-10px,-13px) rotate(-2deg); } }
+@media(max-width:850px) {
+  .extended .ex-hero-art { min-height: 390px!important; }
+  .extended .w3-hero-art .vesper-image { width: min(390px,96%); height: 370px; right: 0; }
+  .extended .ex-hero-scene { inset: 0; }
+}
+@media(max-width:650px) {
+  .extended .ex-hero-art { min-height: 345px!important; max-width: 450px; width: 100%; margin-inline: auto; }
+  .extended .w3-hero-art .vesper-image { width: min(335px,96%); height: 335px; right: 3%; bottom: 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ex-hero-scene *, .extended .w3-hero-art .vesper-image { animation: none!important; }
+}
+.ex-hero-art.hero-motion-paused * { animation-play-state: paused!important; }

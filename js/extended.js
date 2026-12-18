@@ -214,3 +214,22 @@
     section.querySelector(".w3-section-titlebar").after(controls);
   });
 })();
+
+// Decorative banner motion rests while the banner or document is out of view.
+(() => {
+  const scene = document.querySelector('.ex-hero-art');
+  if (!scene) return;
+  let inView = true;
+  const updateMotion = () => {
+    scene.classList.toggle('hero-motion-paused', document.hidden || !inView);
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateMotion();
+    }, { rootMargin: '60px', threshold: 0 });
+    observer.observe(scene);
+  }
+  document.addEventListener('visibilitychange', updateMotion);
+  updateMotion();
+})();

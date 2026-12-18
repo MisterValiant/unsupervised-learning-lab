@@ -1,0 +1,15 @@
+{
+  "tool": "Built-in image generation",
+  "reference": "vesper-week4-evaluator.webp",
+  "constraints": "Preserve Vesper identity, navy and ice-blue owl, white facial mask, blue eyes and red pixel heart. Transparent background. Full-body, left-facing, distinct silhouettes. No text.",
+  "poses": {
+    "5": "PCA: standing in a thoughtful three-quarter pose facing LEFT, holding a transparent triangular glass prism in one wing-hand and guiding three tiny coloured beads into one line with the other. Wings partly folded, one foot forward.",
+    "6": "manifold learning: flying horizontally towards LEFT with wings swept back, looking curiously over a curling ribbon held loosely in one wing-hand, feet tucked, clear dynamic side silhouette.",
+    "7": "anomaly detection: crouching as a detective facing LEFT, holding a large magnifying glass up to the left eye and inspecting one floating amber dot, other wing balancing, inquisitive expression.",
+    "8": "autoencoders: seated cross-legged facing slightly LEFT, carefully assembling two halves of a small cyan puzzle cube with wing-hands, focused friendly expression, wings folded close.",
+    "9": "self-supervised learning: floating upright facing LEFT, holding two small matching image cards in widely separated wing-hands, one card with a small cutout square; looking between the cards, asymmetric spread wings.",
+    "10": "association rules: walking towards LEFT carrying a small woven shopping basket containing a loaf of bread and a milk bottle in one wing-hand, other wing-hand pointing to the two items; cheerful expression.",
+    "11": "recommendations: perched on a small stack of three books facing LEFT, offering a single book towards the viewer's left with one wing-hand, other wing-hand resting on the stack, warm inviting expression.",
+    "12": "reflection and ethics: standing proudly facing LEFT with one wing-hand over the heart and the other holding a small gold compass, one wing raised in a gentle celebratory greeting, calm confident smile."
+  }
+}
