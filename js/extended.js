@@ -276,3 +276,45 @@
   document.addEventListener('visibilitychange', updateMotion);
   updateMotion();
 })();
+
+/* Match the established Week 1–4 on-demand notebook workspace. */
+(() => {
+  const { $, week } = Lesson;
+  const frame = $("lessonNotebookFrame");
+  if (!frame) return;
+  let launched = false, loading;
+  const tap = () => LabShared.playSound("tap");
+  function launch() {
+    if (launched) return;
+    launched = true;
+    frame.hidden = false;
+    frame.src = frame.dataset.src;
+    $("lessonNotebookPlaceholder").hidden = true;
+    $("lessonLaunch").disabled = true;
+    $("lessonLaunch").textContent = "Notebook launched ✓";
+    $("lessonNotebookStatus").textContent = "Loading the notebook interface. Wait for Python (Pyodide), then run the setup cell with Shift + Enter.";
+    loading = setTimeout(() => {
+      $("lessonNotebookStatus").textContent = "First launch can take a while. If the notebook has not appeared, try Open notebook in new tab and check your connection.";
+    }, 45000);
+  }
+  $("lessonLaunch").onclick = () => { tap(); launch(); };
+  frame.addEventListener("load", () => {
+    if (!launched) return;
+    clearTimeout(loading);
+    $("lessonNotebookStatus").textContent = "Notebook interface loaded. Wait for Python (Pyodide), then run setup with Shift + Enter.";
+  });
+  frame.addEventListener("error", () => {
+    clearTimeout(loading);
+    $("lessonNotebookStatus").textContent = "The embedded notebook could not load. Try Open notebook in new tab or check your connection.";
+  });
+  $("lessonExpand").onclick = () => {
+    tap(); launch();
+    const expanded = $("lessonNotebookWorkspace").classList.toggle("w3-expanded");
+    $("lessonExpand").setAttribute("aria-pressed", String(expanded));
+    $("lessonExpand").textContent = expanded ? "Return to split view ↙" : "Expand notebook ↗";
+  };
+  $("lessonDownloadPdf").onclick = () => {
+    tap();
+    LabNotebookPdf.download({buttonId: "lessonDownloadPdf", statusId: "lessonPdfStatus", frameId: "lessonNotebookFrame", title: "Lab Week " + week});
+  };
+})();

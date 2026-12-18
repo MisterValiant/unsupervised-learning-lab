@@ -738,3 +738,23 @@ html:has(.extended) {
 
 /* Hidden settings must override the field flex layout. Values remain intact. */
 .ex-ribbon .ex-field[hidden] { display: none; }
+
+/* Reuse the earlier weeks' split instruction/notebook workspace and button theme. */
+.extended .w3-notebook-workspace { grid-template-columns: 290px minmax(0, 1fr); }
+.extended .w3-notebook-workspace.w3-expanded { grid-template-columns: minmax(0, 1fr); }
+#lessonNotebookFrame { width: 100%; height: 760px; border: 1px solid #49728b; border-radius: 12px; background: white; box-sizing: border-box; }
+.extended .w3-expanded #lessonNotebookFrame { height: 85vh; }
+#lessonNotebookPlaceholder[hidden], #lessonNotebookFrame[hidden], .ex-task[hidden] { display: none; }
+.ex-notebook-lab .w3-task-panel { min-width: 0; }
+.ex-notebook-lab .w3-task-nav { gap: 7px; }
+.ex-notebook-lab .w3-task-nav button { padding: 8px 10px; }
+.ex-notebook-lab .w3-task-nav span { font-size: .875rem; white-space: nowrap; }
+.ex-notebook-lab .w3-notebook-toolbar { align-items: center; gap: 12px; margin: 22px 0 12px; }
+@media (max-width: 950px) { .extended .w3-notebook-workspace { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 650px) { .ex-notebook-lab .w3-notebook-toolbar :is(button,a.button-link) { flex: 1 1 150px; } }
+
+.ex-notebook-lab :is(button,a.button-link){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;background:linear-gradient(#a2e9f4,#65c8de);border:1px solid #b4eff9;border-bottom:4px solid #2e8a9d;border-radius:8px;color:#092b3a;padding:11px 15px;min-height:44px;font:inherit;font-size:13px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #123344;line-height:1.4;transition:transform .15s,box-shadow .15s,background .15s}
+.ex-notebook-lab :is(button,a.button-link):hover:not(:disabled){background:linear-gradient(#c7f5fc,#87deec);transform:translateY(-1px);box-shadow:0 4px 0 #123344,0 8px 12px #0004}
+.ex-notebook-lab :is(button,a.button-link):active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #123344}
+.ex-notebook-lab :is(button,a.button-link):focus-visible{outline:3px solid #e1d744;outline-offset:4px}
+.ex-notebook-lab button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
