@@ -27,13 +27,26 @@
   const nav = document.querySelector(".w3-section-nav"),
     ribbon = $("sharedRibbon"),
     sections = [...document.querySelectorAll(".w3-section")];
-  const ribbonSections =
-    { 5: [3, 4, 5, 6], 6: [2, 3, 4, 5], 8: [2, 3, 4], 10: [2, 3, 4, 5] }[
-      week
-    ] || [];
-  ribbonSections.forEach((n) =>
-    sections[n - 1]?.classList.add("ribbon-section"),
-  );
+  // A setting appears only where its value changes the investigation.
+  const ribbonScopes = {
+    5: { pcaDataset: [6], pcaScaling: [6], pcaComponents: [6] },
+    6: { embeddingDataset: [2, 3, 4, 5], embeddingSetting: [2, 3, 4, 5], embeddingSeed: [2, 3, 4, 5] },
+    8: { aeBottleneck: [2, 3, 4, 5], aeExample: [2, 4], aeNoise: [2] },
+    10: { ruleLeft: [1, 2, 3], ruleRight: [1, 2, 3], minSupport: [4, 5] },
+  }[week] || {};
+  const ribbonFields = Object.entries(ribbonScopes).map(([id, scope]) => ({
+    field: $(id)?.closest(".ex-field"), scope,
+  })).filter(({field}) => field);
+  const ribbonSections = new Set(Object.values(ribbonScopes).flat());
+  ribbonSections.forEach(n => sections[n - 1]?.classList.add("ribbon-section"));
+  // Use a stable reading boundary: changing the visible fields must not make
+  // the current section oscillate, particularly when controls wrap on mobile.
+  let ribbonReadingHeight = ribbon?.offsetHeight || 0;
+  function measureRibbon() {
+    ribbonFields.forEach(({field}) => { field.hidden = false; });
+    ribbonReadingHeight = ribbon?.offsetHeight || 0;
+    schedule();
+  }
   let queued = false;
   function update() {
     queued = false;
@@ -49,12 +62,14 @@
     const h = rect.height,
       rh = ribbon?.offsetHeight || 0;
     document.documentElement.style.setProperty("--ex-nav-height", h + "px");
-    document.documentElement.style.setProperty("--ex-ribbon-height", rh + "px");
+    ribbonReadingHeight = Math.max(ribbonReadingHeight, rh);
+    document.documentElement.style.setProperty("--ex-ribbon-height", ribbonReadingHeight + "px");
+    const readingLine = rect.bottom + ribbonReadingHeight + 36;
     let current = sections[0];
     for (const section of sections) {
       if (
         section.getBoundingClientRect().top <=
-        h + 36 + (section.classList.contains("ribbon-section") ? rh : 0)
+        readingLine
       )
         current = section;
       else break;
@@ -70,10 +85,29 @@
       else a.removeAttribute("aria-current");
     });
     if (ribbon) {
-      const visible = current.classList.contains("ribbon-section");
-      if (!visible && ribbon.contains(document.activeElement))
+      const sectionRect = current.getBoundingClientRect();
+      const inSection = rect.top <= 1 && sectionRect.top <= readingLine && sectionRect.bottom > readingLine;
+      let focusWasHidden = false;
+      let menuWasHidden = false;
+      ribbonFields.forEach(({field, scope}) => {
+        const show = inSection && scope.includes(Number(number));
+        if (!show && !field.hidden) {
+          focusWasHidden ||= field.contains(document.activeElement);
+          menuWasHidden ||= Boolean(field.querySelector('[aria-expanded="true"]'));
+        }
+        field.hidden = !show;
+      });
+      const visible = ribbonFields.some(({field}) => !field.hidden);
+      if (menuWasHidden) {
+        focusWasHidden = true;
+        menus?.close();
+      }
+      if (focusWasHidden || (!visible && ribbon.contains(document.activeElement)))
         nav.querySelector("[aria-current]")?.focus({ preventScroll: true });
+      ribbon.querySelector(".eyebrow").textContent = "Settings for · " + name;
+      ribbon.setAttribute("aria-label", "Investigation settings for " + name);
       ribbon.toggleAttribute("inert", !visible);
+      ribbon.setAttribute("aria-hidden", String(!visible));
       ribbon.classList.toggle("is-visible", visible);
     }
   }
@@ -84,7 +118,7 @@
     }
   }
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
+  window.addEventListener("resize", measureRibbon);
   window.addEventListener("hashchange", schedule);
   if (ribbon) new ResizeObserver(schedule).observe(ribbon);
   update();

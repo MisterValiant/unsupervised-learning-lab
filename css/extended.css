@@ -735,3 +735,6 @@ html:has(.extended) {
   .ex-understand { padding: 20px; }
   .ex-investigation .ex-pair, .ex-investigation .ex-three { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Hidden settings must override the field flex layout. Values remain intact. */
+.ex-ribbon .ex-field[hidden] { display: none; }
